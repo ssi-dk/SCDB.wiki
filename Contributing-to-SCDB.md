@@ -19,22 +19,27 @@ Make sure to read the [coding standard for diseasy](https://github.com/ssi-dk/di
 
 -->
 
-<!-- Installing and preparing for development
+## Preparing for development
+In order to get started with development, we recommend installing from GitHub:
+```r
+if (!requireNamespace("devtools", quietly = TRUE)) install.packages("devtools")
 
-* Always test on RSQLite (installed with `dependencies = TRUE`)
-* Test on Postgres if possible to avoid debugging CI tests
+devtools::install_github(
+	"ssi-dk/SCDB",
+	dependencies = TRUE  # Also installs packages needed for unit tests
+)
+```
 
--->
+We require tests to be run on an SQLite database (RSQLite is installed with `dependencies = TRUE`).
+It is not required that you have run local unit tests on a PostgreSQL database (with `RPostgres::Postgres()`), but it possible, we strongly recommend it, as it saves us the headaches of debugging any CI checks (GitHub Actions) which may fail.
 
-<!-- Workflow:
+## Workflow
 
-* GitHub flow,
-* Feature branches -> pull requests
+* GitHub flow
+* Fork -> feature branch -> pull request
 * Please use issue/PR templates (we're working on expanding)
 
--->
-
-<!-- Coding standard: Diseasy coding and documentation standards -->
+<hr/>
 
 Thanks for making it this far!
 
